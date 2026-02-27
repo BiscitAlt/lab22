@@ -30,6 +30,62 @@ ComplexNumber ComplexNumber::operator-(const ComplexNumber &c){
 
 //Write your code here
 
+ComplexNumber operator+(double a, const ComplexNumber &c) {
+    return ComplexNumber(a) + c;
+}
+
+ComplexNumber operator-(double v, const ComplexNumber &c) {
+    return ComplexNumber(v) - c;
+}
+
+ComplexNumber operator*(double v, const ComplexNumber &c) {
+    return ComplexNumber(v) * c;
+}
+
+ComplexNumber operator/(double v, const ComplexNumber &c) {
+    return ComplexNumber(v) / c;
+}
+
+bool operator==(double v, const ComplexNumber &c) {
+    return ComplexNumber(v) == c;
+}
+
+ComplexNumber ComplexNumber::operator*(const ComplexNumber &c){
+	return ComplexNumber((real*c.real)-(imag*c.imag),(real*c.imag)+(imag*c.real));
+}
+
+ComplexNumber ComplexNumber::operator/(const ComplexNumber &c){
+	return ComplexNumber(((real*c.real)+(imag*c.imag))/((c.real*c.real)+(c.imag*c.imag)),
+							((imag*c.real)-(real*c.imag))/((c.real*c.real)+(c.imag*c.imag)));
+}
+
+bool ComplexNumber::operator==(const ComplexNumber &c){
+	if(real == c.real && imag == c.imag) return true;
+	else return false;
+}
+
+double ComplexNumber::abs(){
+	return (sqrt(pow(real,2)+pow(imag,2)));
+}
+
+double ComplexNumber::angle(){
+	return atan2(imag,real)*180/M_PI;
+}
+
+ostream & operator<<(ostream &os,const ComplexNumber &c){
+	if(c.real == 0)
+	{
+		if(c.imag == 0)return os << 0;
+		else return os << c.imag << "i";
+	}
+	else
+	{
+		if(c.imag == 0) return os << c.real;
+		if(c.imag > 0) return os << c.real << "+" << c.imag << "i";
+		else return os << c.real << c.imag << "i";
+	}
+}
+
 int main(){
 	ComplexNumber a(1.5,2),b(3.2,-2.5),c(-1,1.2);	
 	cout << a << "\n";
